@@ -48,7 +48,7 @@
   .legend{display:flex;flex-wrap:wrap;gap:8px 16px;padding:10px 14px 6px;font-size:13px;color:var(--ink-2)}
   .legend span{display:inline-flex;align-items:center;gap:6px}
   .legend i{width:18px;height:4px;border-radius:2px;display:inline-block}
-  .stats{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-top:16px}
+  .stats{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:16px}
   .stat{background:#fffaf2;border:1px solid var(--line);border-radius:14px;padding:16px 16px 14px}
   .stat .label{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:600}
   .stat .value{font-family:"JetBrains Mono",monospace;font-weight:700;font-size:clamp(26px,2.6vw,34px);margin-top:6px;line-height:1}
@@ -154,7 +154,7 @@
   </div>
   <div class="stats" id="stats"></div>
   <div class="modes">
-    <h3>Miles by mode</h3>
+    <h3>Miles by vehicle</h3>
     <div id="mode-bars"></div>
   </div>
 </section>
@@ -258,8 +258,7 @@ const statDefs = [
   {label:"Distance",   value:d3.format(",")(Math.round(TOTAL/10)*10), sub:STORY.stats.distance},
   {label:"Days",       value:"3",  sub:STORY.stats.days},
   {label:"States",     value:"4",  sub:STORY.stats.states},
-  {label:"Modes",      value:String(modesUsed.length), sub:STORY.stats.modes},
-  {label:"Motel nights",value:"2", sub:STORY.stats.motels},
+  {label:"Vehicles",   value:String(modesUsed.length), sub:STORY.stats.modes},
   {label:"Cars totaled",value:"1", sub:STORY.stats.cars},
 ];
 d3.select("#stats").selectAll(".stat").data(statDefs).join("div").attr("class","stat")
