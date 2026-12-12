@@ -72,7 +72,7 @@ const STORY = {
     },
     { // 4 · Pickup truck
       title: "A lift to the station",
-      route: "Motel → Wichita train station",
+      route: "Motel → the train station",
       body: [
         "A local named Owen gives them a ride to the train station in the back of his pickup. The plan is now the rails.",
       ],
