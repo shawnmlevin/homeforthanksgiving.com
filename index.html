@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Home for Thanksgiving — Neal Page's Journey</title>
+<meta name="description" content="A scrollytelling map of Neal Page's three-day trip from New York to Chicago in Planes, Trains and Automobiles (1987).">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#f6efe4; --paper-2:#efe5d4; --ink:#1f2a3a; --ink-2:#4b5566; --muted:#8a8f99;
+    --accent:#c4551f; --line:#d9ccb6; --land:#e9dcc6; --land-stroke:#cdbb9c;
+    --walk:#7d7d7d; --taxi:#d79b00; --plane:#2f6db5; --pickup:#7a4b2a; --train:#2e7d5b;
+    --bus:#8e44ad; --shuttle:#5c7c8a; --car:#c4551f; --truck:#3b8fa8; --el:#b03060;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  h1,h2,h3{font-family:"DM Serif Display",Georgia,serif;font-weight:400;margin:0}
+  .mono{font-family:"JetBrains Mono",ui-monospace,monospace}
+
+  /* ---------- Hero ---------- */
+  .hero{min-height:100vh;display:grid;place-items:center;text-align:center;padding:6vh 6vw;position:relative;
+    background:radial-gradient(1200px 600px at 50% 110%, #f0d9b8 0%, transparent 60%)}
+  .eyebrow{letter-spacing:.22em;text-transform:uppercase;font-size:12px;font-weight:600;color:var(--accent)}
+  .hero h1{font-size:clamp(44px,8vw,104px);line-height:.95;margin:18px 0 20px}
+  .hero h1 em{color:var(--accent)}
+  .hero p{max-width:620px;margin:0 auto;font-size:clamp(16px,1.6vw,19px);line-height:1.55;color:var(--ink-2)}
+  .ticket{display:inline-flex;gap:0;margin-top:34px;border:1.5px solid var(--ink);border-radius:10px;overflow:hidden;background:#fffaf2;
+    box-shadow:0 8px 0 -2px var(--paper-2),0 8px 0 0 var(--ink)}
+  .ticket div{padding:12px 20px;text-align:left}
+  .ticket div+div{border-left:1.5px dashed var(--ink)}
+  .ticket small{display:block;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);font-weight:600}
+  .ticket b{font-family:"JetBrains Mono",monospace;font-size:22px}
+  .ticket .actual{color:var(--accent)}
+  .scroll-cue{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+  .scroll-cue:after{content:"";display:block;width:1px;height:38px;background:var(--muted);margin:10px auto 0;animation:cue 1.8s infinite}
+  @keyframes cue{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+  /* ---------- Overview ---------- */
+  .overview{max-width:1200px;margin:0 auto;padding:10vh 5vw 6vh}
+  .section-head{display:flex;align-items:end;justify-content:space-between;gap:24px;margin-bottom:22px;flex-wrap:wrap}
+  .section-head h2{font-size:clamp(30px,4vw,48px)}
+  .section-head p{margin:0;color:var(--ink-2);max-width:440px;line-height:1.5}
+  .map-card{background:#fffaf2;border:1px solid var(--line);border-radius:16px;padding:10px;position:relative}
+  .map-card svg{width:100%;height:auto;display:block}
+  .legend{display:flex;flex-wrap:wrap;gap:8px 16px;padding:10px 14px 6px;font-size:13px;color:var(--ink-2)}
+  .legend span{display:inline-flex;align-items:center;gap:6px}
+  .legend i{width:18px;height:4px;border-radius:2px;display:inline-block}
+  .stats{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-top:16px}
+  .stat{background:#fffaf2;border:1px solid var(--line);border-radius:14px;padding:16px 16px 14px}
+  .stat .label{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:600}
+  .stat .value{font-family:"JetBrains Mono",monospace;font-weight:700;font-size:clamp(26px,2.6vw,34px);margin-top:6px;line-height:1}
+  .stat .sub{font-size:12.5px;color:var(--ink-2);margin-top:6px;line-height:1.35}
+  .modes{margin-top:12px;background:#fffaf2;border:1px solid var(--line);border-radius:14px;padding:18px 18px 10px}
+  .modes h3{font-size:22px;margin-bottom:12px}
+  .mode-row{display:grid;grid-template-columns:150px 1fr 90px;align-items:center;gap:12px;margin-bottom:9px;font-size:14px}
+  .mode-row .bar{height:12px;background:var(--paper-2);border-radius:6px;overflow:hidden}
+  .mode-row .bar i{display:block;height:100%;border-radius:6px;min-width:3px}
+  .mode-row .mi{font-family:"JetBrains Mono",monospace;text-align:right;color:var(--ink-2);font-size:13px}
+  @media (max-width:900px){.stats{grid-template-columns:repeat(3,1fr)}}
+  @media (max-width:520px){.stats{grid-template-columns:repeat(2,1fr)}.mode-row{grid-template-columns:110px 1fr 70px}}
+
+  /* ---------- Scrolly ---------- */
+  .chapter-intro{text-align:center;padding:12vh 6vw 4vh}
+  .chapter-intro h2{font-size:clamp(34px,5vw,60px)}
+  .chapter-intro p{color:var(--ink-2);max-width:560px;margin:14px auto 0;line-height:1.55}
+  .scrolly{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(320px,.65fr);gap:0 3vw;padding:0 3vw;max-width:1500px;margin:0 auto}
+  .sticky{position:sticky;top:0;height:100vh;display:flex;align-items:center}
+  .stage{position:relative;width:100%;background:#fffaf2;border:1px solid var(--line);border-radius:18px;overflow:hidden;aspect-ratio:975/640}
+  .stage svg{width:100%;height:100%;display:block}
+  .hud{position:absolute;left:14px;right:14px;top:14px;display:flex;gap:10px;flex-wrap:wrap;pointer-events:none}
+  .chip{background:rgba(255,250,242,.94);border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:13px;display:flex;align-items:center;gap:8px;backdrop-filter:blur(4px)}
+  .chip b{font-family:"JetBrains Mono",monospace}
+  .chip.mode{color:#fff;border:none;transition:background .4s}
+  .attrib{position:absolute;right:16px;bottom:26px;font-size:10.5px;color:var(--ink-2);background:rgba(255,250,242,.85);padding:2px 7px;border-radius:6px;opacity:0;transition:opacity .4s}
+  .attrib a{color:inherit}
+  #tiles{filter:sepia(.35) saturate(.7) brightness(1.03) contrast(.95)}
+  .progress{position:absolute;left:14px;right:14px;bottom:14px;height:6px;background:var(--paper-2);border-radius:3px;overflow:hidden}
+  .progress i{display:block;height:100%;width:0;background:var(--accent)}
+  .steps{padding:20vh 0 60vh}
+  .step{padding:0 0 85vh}
+  .step:last-child{padding-bottom:0}
+  .card{background:#fffaf2;border:1px solid var(--line);border-radius:14px;padding:22px 22px 18px;
+    box-shadow:0 10px 30px -18px rgba(31,42,58,.35);opacity:.45;transform:translateY(10px);transition:opacity .45s,transform .45s}
+  .step.active .card{opacity:1;transform:none}
+  .card .meta{display:flex;justify-content:space-between;gap:10px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:600}
+  .card h3{font-size:28px;margin:10px 0 4px;line-height:1.1}
+  .card .route{font-size:14px;color:var(--ink-2);margin-bottom:12px}
+  .card p{line-height:1.6;margin:0 0 10px;font-size:15.5px}
+  .card .facts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+  .card .facts span{font-size:12.5px;background:var(--paper-2);border-radius:999px;padding:5px 10px}
+  .trip-pct{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:12px;margin-top:16px;padding-top:14px;border-top:1px dashed var(--line)}
+  .tp-label{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:600}
+  .tp-bar{height:8px;background:var(--paper-2);border-radius:4px;overflow:hidden}
+  .tp-bar i{display:block;height:100%;width:0;background:var(--accent);border-radius:4px}
+  .tp-val{font-size:22px;font-weight:700;color:var(--accent);min-width:64px;text-align:right}
+  .card .approx{font-size:12px;color:var(--muted);font-style:italic;margin-top:8px}
+  @media (max-width:900px){
+    .scrolly{display:block;padding:0}
+    .sticky{height:56vh;top:0;z-index:2;padding:8px;background:var(--paper)}
+    .stage{height:100%;aspect-ratio:auto}
+    .steps{padding:10vh 5vw 30vh;position:relative;z-index:3}
+    .card{opacity:.92}
+  }
+
+  /* map styles */
+  .land path{fill:var(--land);stroke:var(--land-stroke);stroke-linejoin:round}
+  .route-path{fill:none;stroke-linecap:round}
+  .ghost{fill:none;stroke:var(--plane);opacity:.55}
+  .stop circle{fill:#fffaf2;stroke:var(--ink);stroke-width:1.6}
+  .stop text{font-size:11.5px;font-weight:600;fill:var(--ink);paint-order:stroke;stroke:#fffaf2;stroke-width:3.5px;stroke-linejoin:round}
+  .stop.home circle{fill:var(--accent)}
+  .stop{transition:opacity .4s}
+  .state-label{font-size:12px;font-weight:600;letter-spacing:.22em;fill:#b9a582;text-anchor:middle;pointer-events:none;transition:opacity .4s}
+  .place circle{fill:#a8957a}
+  .place text{font-size:10.5px;fill:#7d6e58;paint-order:stroke;stroke:var(--land);stroke-width:3px;stroke-linejoin:round}
+  .place{transition:opacity .4s}
+  .water{font-size:12px;font-style:italic;fill:#7f9bb0;text-anchor:middle;letter-spacing:.06em;transition:opacity .4s}
+
+  /* ---------- Ending ---------- */
+  .ending{min-height:90vh;display:grid;place-items:center;text-align:center;padding:10vh 6vw;background:var(--ink);color:var(--paper)}
+  .ending h2{font-size:clamp(36px,6vw,72px);line-height:1}
+  .ending h2 em{color:#f0a06c}
+  .ending p{max-width:600px;margin:18px auto 0;line-height:1.6;color:#cfd5de}
+  footer{background:var(--ink);color:#8d97a6;font-size:12.5px;text-align:center;padding:0 6vw 40px;line-height:1.6}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div>
+    <div class="eyebrow" data-copy="hero.eyebrow"></div>
+    <h1>Home for<br><em>Thanksgiving</em></h1>
+    <p data-copy="hero.intro"></p>
+    <div class="ticket">
+      <div><small>From</small><b>NYC</b></div>
+      <div><small>To</small><b>CHI</b></div>
+      <div><small>Scheduled</small><b data-copy="hero.scheduled"></b></div>
+      <div><small>Actual</small><b class="actual" data-copy="hero.actual"></b></div>
+    </div>
+  </div>
+  <div class="scroll-cue">Scroll</div>
+</header>
+
+<section class="overview">
+  <div class="section-head">
+    <h2 data-copy="overview.heading"></h2>
+    <p data-copy="overview.intro"></p>
+  </div>
+  <div class="map-card">
+    <svg id="overview-map" viewBox="0 0 975 560" role="img" aria-label="Map of the full route from New York to Chicago via Wichita and St. Louis"></svg>
+  </div>
+  <div class="stats" id="stats"></div>
+  <div class="modes">
+    <h3>Miles by mode</h3>
+    <div id="mode-bars"></div>
+  </div>
+</section>
+
+<section class="chapter-intro">
+  <div class="eyebrow" data-copy="chapter.eyebrow"></div>
+  <h2 data-copy="chapter.heading"></h2>
+  <p data-copy="chapter.intro"></p>
+</section>
+
+<section class="scrolly">
+  <div class="sticky">
+    <div class="stage">
+      <svg id="story-map" viewBox="0 0 975 640" preserveAspectRatio="xMidYMid meet"></svg>
+      <div class="hud">
+        <div class="chip"><span id="hud-day">Day 1 · Tuesday</span></div>
+        <div class="chip mode" id="hud-mode">🚕 Taxi</div>
+        <div class="chip">Odometer <b id="hud-miles">0</b> mi</div>
+      </div>
+      <div class="attrib" id="tile-attrib">© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors</div>
+      <div class="progress"><i id="hud-progress"></i></div>
+    </div>
+  </div>
+  <div class="steps" id="steps"></div>
+</section>
+
+<section class="ending">
+  <div>
+    <div class="eyebrow" style="color:#f0a06c" data-copy="ending.eyebrow"></div>
+    <h2><span data-copy="ending.line1"></span><br><em data-copy="ending.line2"></em></h2>
+    <p id="end-body"></p>
+  </div>
+</section>
+<footer id="footer"></footer>
+
+<script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
+<script src="https://cdn.jsdelivr.net/npm/topojson-client@3"></script>
+<script src="https://cdn.jsdelivr.net/npm/d3-tile@1"></script>
+<script src="story.js"></script>
+<script>
+/* =========================================================
+   DATA
+   ========================================================= */
+const MODES = {
+  taxi:    {label:"Taxi",             icon:"🚕", color:"var(--taxi)"},
+  plane:   {label:"Plane",            icon:"✈️", color:"var(--plane)"},
+  pickup:  {label:"Pickup truck",     icon:"🚙", color:"var(--pickup)"},
+  train:   {label:"Train",            icon:"🚆", color:"var(--train)"},
+  bus:     {label:"Bus",              icon:"🚌", color:"var(--bus)"},
+  shuttle: {label:"Rental shuttle",   icon:"🚐", color:"var(--shuttle)"},
+  car:     {label:"Rental car",       icon:"🚗", color:"var(--car)"},
+  truck:   {label:"Refrigerated truck",icon:"🚚", color:"var(--truck)"},
+  el:      {label:"The L",            icon:"🚇", color:"var(--el)"},
+};
+
+const STOPS = {
+  midtown:  {name:"Midtown Manhattan",       lon:-73.979, lat:40.758},
+  lga:      {name:"LaGuardia",               lon:-73.874, lat:40.777},
+  ord:      {name:"O'Hare (planned)",        lon:-87.904, lat:41.978},
+  ict:      {name:"Wichita airport",         lon:-97.433, lat:37.650},
+  motel1:   {name:"Braidwood Inn",           lon:-97.300, lat:37.700},
+  wstation: {name:"Wichita station",         lon:-97.333, lat:37.686},
+  breakdown:{name:"Train breakdown",         lon:-92.600, lat:38.620},
+  stlterm:  {name:"Lambert terminal",        lon:-90.3655, lat:38.7425},
+  stlair:   {name:"Rental lot",              lon:-90.3500, lat:38.7300},
+  motel2:   {name:"Motel, Illinois",         lon:-89.650, lat:39.800},
+  chicago:  {name:"Chicago",                 lon:-87.630, lat:41.880},
+  home:     {name:"Home",                    lon:-87.735, lat:42.072, home:true},
+};
+
+// miles are rough road / rail / air estimates
+const LEGS = [
+  {from:"midtown",   to:"lga",       mode:"taxi",    miles:9,    day:1, bend:.25},
+  {from:"lga",       to:"ict",       mode:"plane",   miles:1250, day:1, bend:.12, ghost:"ord"},
+  {from:"ict",       to:"motel1",    mode:"taxi",    miles:6,    day:1, bend:.3},
+  {from:"motel1",    to:"wstation",  mode:"pickup",  miles:5,    day:2, bend:.3},
+  {from:"wstation",  to:"breakdown", mode:"train",   miles:300,  day:2, bend:.08},
+  {from:"breakdown", to:"stlterm",    mode:"bus",     miles:130,  day:2, bend:.1},
+  {from:"stlterm",   to:"stlair",    mode:"shuttle", miles:2,    day:2, bend:.05},
+  {from:"stlair",    to:"motel2",    mode:"car",     miles:110,  day:2, bend:.1},
+  {from:"motel2",    to:"chicago",   mode:"truck",   miles:190,  day:3, bend:.1},
+  {from:"chicago",   to:"home",      mode:"el",      miles:15,   day:3, bend:.2},
+];
+LEGS.forEach((l, i) => Object.assign(l, STORY.legs[i]));
+
+/* fill static copy from story.js */
+document.querySelectorAll("[data-copy]").forEach(el => {
+  el.textContent = el.dataset.copy.split(".").reduce((o, k) => o[k], STORY);
+});
+const WEEKDAY = d => STORY.weekdays[d];
+
+/* derived */
+const TOTAL = d3.sum(LEGS, d => d.miles);
+const cumBefore = LEGS.map((_, i) => d3.sum(LEGS.slice(0, i), d => d.miles));
+
+/* =========================================================
+   OVERVIEW: stats, legend, bars
+   ========================================================= */
+const modesUsed = [...new Set(LEGS.map(l => l.mode))];
+const statDefs = [
+  {label:"Distance",   value:d3.format(",")(Math.round(TOTAL/10)*10), sub:STORY.stats.distance},
+  {label:"Days",       value:"3",  sub:STORY.stats.days},
+  {label:"States",     value:"4",  sub:STORY.stats.states},
+  {label:"Modes",      value:String(modesUsed.length), sub:STORY.stats.modes},
+  {label:"Motel nights",value:"2", sub:STORY.stats.motels},
+  {label:"Cars totaled",value:"1", sub:STORY.stats.cars},
+];
+d3.select("#stats").selectAll(".stat").data(statDefs).join("div").attr("class","stat")
+  .html(d => `<div class="label">${d.label}</div><div class="value">${d.value}</div><div class="sub">${d.sub}</div>`);
+
+
+const byMode = d3.rollups(LEGS, v => d3.sum(v, d => d.miles), d => d.mode).sort((a,b) => b[1]-a[1]);
+const maxMode = byMode[0][1];
+d3.select("#mode-bars").selectAll(".mode-row").data(byMode).join("div").attr("class","mode-row")
+  .html(([m, mi]) => `<div>${MODES[m].icon} ${MODES[m].label}</div>
+    <div class="bar"><i style="width:${(mi/maxMode*100).toFixed(1)}%;background:${MODES[m].color}"></i></div>
+    <div class="mi">${d3.format(",")(mi)} mi</div>`);
+
+d3.select("#end-body").html(STORY.ending.body.replace("{miles}", `<span class="mono">${d3.format(",")(Math.round(TOTAL/10)*10)}</span>`));
+d3.select("#footer").html(STORY.footer.join("<br>"));
+
+/* =========================================================
+   STEPS (cards)
+   ========================================================= */
+const stepData = [
+  ...LEGS.map((l, i) => ({...l, legIndex:i})),
+  {outro:true, day:3, ...STORY.wholeTrip},
+];
+const pct = v => (v * 100).toFixed(v < .1 ? 1 : 0) + "%";
+
+const stepsSel = d3.select("#steps").selectAll(".step").data(stepData).join("section").attr("class","step")
+  .html((d, i) => {
+    const m = d.mode ? MODES[d.mode] : null;
+    const tag = m ? `${m.icon} ${m.label}` : "🏠 Home";
+    const miles = d.miles ? ` · ${d3.format(",")(d.miles)} mi` : ` · ${d3.format(",")(Math.round(TOTAL/10)*10)} mi`;
+    return `<div class="card">
+      <div class="meta"><span>Day ${d.day} · ${WEEKDAY(d.day)} · ${tag}</span><span>${d.legIndex!=null ? "Leg " + (d.legIndex+1) + " of " + LEGS.length : ""}</span></div>
+      <h3>${d.title}</h3>
+      <div class="route">${d.route}${miles}</div>
+      ${d.body.map(p => `<p>${p}</p>`).join("")}
+      <div class="trip-pct">
+        <div class="tp-label">Trip complete</div>
+        <div class="tp-bar"><i></i></div>
+        <div class="tp-val mono">0%</div>
+      </div>
+    </div>`;
+  });
+// set each card's counter: share of total miles done at that point in the story
+function setCardPct(i, done) {
+  const el = stepsSel.nodes()[i];
+  el.querySelector(".tp-val").textContent = pct(done);
+  el.querySelector(".tp-bar i").style.width = (done * 100) + "%";
+}
+
+/* =========================================================
+   MAPS
+   ========================================================= */
+function arcPath(a, b, bend) {
+  const [x1, y1] = a, [x2, y2] = b;
+  const dx = x2 - x1, dy = y2 - y1;
+  let nx = -dy, ny = dx;               // perpendicular
+  if (ny > 0) { nx = -nx; ny = -ny; }  // always bow "up" (north)
+  const bb = Math.abs(bend);
+  const cx = (x1 + x2) / 2 + nx * bb;
+  const cy = (y1 + y2) / 2 + ny * bb;
+  return `M${x1},${y1} Q${cx},${cy} ${x2},${y2}`;
+}
+
+d3.json("https://cdn.jsdelivr.net/npm/us-atlas@3/counties-10m.json").then(us => {
+  // lower 48 + DC only
+  const drop = new Set(["02","15","60","66","69","72","78"]);
+  const all = topojson.feature(us, us.objects.states);
+  const states = {type:"FeatureCollection", features: all.features.filter(f => !drop.has(f.id))};
+  const lower48 = g => !drop.has(g.id.slice(0, 2));
+  const counties = topojson.mesh(us, {type:"GeometryCollection", geometries: us.objects.counties.geometries.filter(lower48)},
+    (a, b) => a !== b && a.id.slice(0, 2) === b.id.slice(0, 2));
+  drawOverview(states);
+  drawStory(states, counties);
+});
+
+// region the overview map is cropped to (lon/lat)
+const REGION = {type:"MultiPoint", coordinates:[[-100.5,35.2],[-71.5,35.2],[-100.5,44.6],[-71.5,44.6]]};
+
+function drawOverview(states) {
+  const W = 975, H = 560;
+  const proj = d3.geoAlbers().fitExtent([[20,20],[W-20,H-20]], REGION);
+  const path = d3.geoPath(proj);
+  const P = k => proj([STOPS[k].lon, STOPS[k].lat]);
+  const svg = d3.select("#overview-map").attr("viewBox", `0 0 ${W} ${H}`);
+
+  svg.append("g").attr("class","land").selectAll("path").data(states.features).join("path").attr("d", path).attr("stroke-width",.8);
+
+  // planned route
+  svg.append("path").attr("class","ghost").attr("d", arcPath(P("lga"), P("ord"), .1))
+    .attr("stroke-width",2).attr("stroke-dasharray","6 6");
+  const gm = [(P("lga")[0]+P("ord")[0])/2, (P("lga")[1]+P("ord")[1])/2];
+  svg.append("text").attr("x", gm[0]).attr("y", gm[1] - 52)
+    .attr("text-anchor","middle").attr("font-size",13).attr("fill","var(--plane)").attr("font-weight",600).text("Planned: one flight");
+
+  // actual route, one color
+  svg.append("g").selectAll("path").data(LEGS).join("path").attr("class","route-path")
+    .attr("d", d => arcPath(P(d.from), P(d.to), d.bend)).attr("stroke","var(--accent)").attr("stroke-width",4);
+
+  const labels = [["lga","New York","start"],["ict","Wichita","end"],["stlterm","St. Louis","middle"],["chicago","Chicago","start"]];
+  const g = svg.append("g").selectAll("g").data(labels).join("g").attr("class","stop")
+    .attr("transform", d => `translate(${P(d[0])})`);
+  g.append("circle").attr("r",6);
+  g.append("text").text(d => d[1]).attr("font-size",16)
+    .attr("x", d => d[2]==="start" ? 11 : d[2]==="end" ? -11 : 0)
+    .attr("y", d => d[2]==="middle" ? 24 : 5)
+    .attr("text-anchor", d => d[2]);
+
+  // key
+  const key = svg.append("g").attr("transform", `translate(28,${H-60})`).attr("font-size",13).attr("fill","var(--ink-2)");
+  key.append("line").attr("x2",28).attr("stroke","var(--accent)").attr("stroke-width",4).attr("stroke-linecap","round");
+  key.append("text").attr("x",38).attr("y",4).text("Actual route");
+  key.append("line").attr("y1",24).attr("y2",24).attr("x2",28).attr("stroke","var(--plane)").attr("stroke-width",2).attr("stroke-dasharray","6 6").attr("opacity",.55);
+  key.append("text").attr("x",38).attr("y",28).text("Planned flight, LaGuardia → O'Hare");
+
+  // locator inset: lower 48 with the cropped region outlined
+  const iw = 180, ih = 112, ix = W - iw - 16, iy = H - ih - 16;
+  const inset = svg.append("g").attr("transform", `translate(${ix},${iy})`);
+  inset.append("rect").attr("width",iw).attr("height",ih).attr("rx",8).attr("fill","#fffaf2").attr("stroke","var(--line)");
+  const ip = d3.geoAlbers().fitExtent([[8,8],[iw-8,ih-8]], states);
+  inset.append("path").attr("d", d3.geoPath(ip)(states)).attr("fill","var(--land)").attr("stroke","var(--land-stroke)").attr("stroke-width",.3);
+  const c = REGION.coordinates.map(ip);
+  const [rx0, rx1] = d3.extent(c, d => d[0]), [ry0, ry1] = d3.extent(c, d => d[1]);
+  inset.append("rect").attr("x",rx0).attr("y",ry0).attr("width",rx1-rx0).attr("height",ry1-ry0)
+    .attr("fill","none").attr("stroke","var(--accent)").attr("stroke-width",1.5);
+  inset.append("text").attr("x",iw/2).attr("y",ih-6).attr("text-anchor","middle").attr("font-size",10)
+    .attr("letter-spacing",".14em").attr("fill","var(--muted)").attr("font-weight",600).text("UNITED STATES");
+}
+
+const PLACES = [
+  // big cities: visible once zoomed past the national view
+  ["Kansas City",-94.58,39.10,1.6],["Indianapolis",-86.16,39.77,1.6],["Columbus",-83.00,39.96,1.6],
+  ["Pittsburgh",-80.00,40.44,1.6],["Philadelphia",-75.17,39.95,1.6],["Cleveland",-81.69,41.50,1.6],
+  ["Detroit",-83.05,42.33,1.6],["Milwaukee",-87.91,43.04,1.6],["Des Moines",-93.61,41.59,1.6],
+  ["Omaha",-95.93,41.26,1.6],["Tulsa",-95.99,36.15,1.6],["Oklahoma City",-97.52,35.47,1.6],
+  ["Louisville",-85.76,38.25,1.6],["Cincinnati",-84.51,39.10,1.6],["Memphis",-90.05,35.15,1.6],
+  ["Nashville",-86.78,36.16,1.6],["Washington",-77.04,38.91,1.6],["Boston",-71.06,42.36,1.6],
+  ["Minneapolis",-93.27,44.98,1.6],["Baltimore",-76.61,39.29,1.6],
+  // towns: visible at state level
+  ["Topeka",-95.68,39.05,4],["Salina",-97.61,38.84,4],["Hutchinson",-97.93,38.06,4],["Emporia",-96.18,38.40,4],
+  ["Lawrence",-95.24,38.97,4],["Columbia",-92.33,38.95,4],["Jefferson City",-92.17,38.58,4],["Sedalia",-93.23,38.70,4],
+  ["Springfield, MO",-93.29,37.21,4],["Bloomington",-88.99,40.48,4],["Peoria",-89.59,40.69,4],["Decatur",-88.95,39.84,4],
+  ["Champaign",-88.24,40.12,4],["Joliet",-88.08,41.53,4],["Kankakee",-87.86,41.12,4],["Litchfield",-89.65,39.17,4],
+  ["Edwardsville",-89.95,38.81,4],["Rockford",-89.09,42.27,4],["Gary",-87.35,41.60,4],["Newark",-74.17,40.74,4],
+  ["Trenton",-74.76,40.22,4],["Allentown",-75.49,40.60,4],["Rolla",-91.77,37.95,4],["El Dorado",-96.86,37.82,4],
+  // neighborhoods & landmarks: visible at city level
+  ["Central Park",-73.965,40.782,12],["Brooklyn",-73.95,40.65,12],["Queens",-73.82,40.73,12],["The Bronx",-73.87,40.84,12],
+  ["Jersey City",-74.08,40.72,12],["Harlem",-73.945,40.81,12],
+  ["Wichita State",-97.29,37.72,12],["Derby",-97.27,37.545,12],["Haysville",-97.35,37.56,12],["Park City",-97.32,37.80,12],
+  ["Forest Park",-90.29,38.64,12],["East St. Louis",-90.15,38.60,12],["Florissant",-90.32,38.79,12],["Clayton",-90.33,38.65,12],
+  ["Wrigley Field",-87.655,41.948,12],["O'Hare",-87.90,41.98,12],["Oak Park",-87.78,41.885,12],["Hyde Park",-87.59,41.79,12],
+  ["Skokie",-87.73,42.03,12],["Lincoln Park",-87.64,41.92,12],
+];
+const WATER = [
+  ["Lake Michigan",-87.0,43.3,1.6],["Lake Erie",-81.4,42.15,1.6],["Atlantic Ocean",-71.8,39.2,1],
+  ["Lake Michigan",-87.50,41.98,8],["East River",-73.955,40.725,14],["Hudson River",-74.02,40.78,14],["Mississippi River",-90.17,38.68,10],
+];
+
+function drawStory(states, counties) {
+  const W = 975, H = 640;
+  // Web Mercator (not Albers) so street-map tiles line up exactly with our layers
+  const proj = d3.geoMercator().fitExtent([[20,60],[W-20,H-30]], states);
+  const path = d3.geoPath(proj);
+  const P = k => proj([STOPS[k].lon, STOPS[k].lat]);
+  const svg = d3.select("#story-map");
+  const base = svg.append("g");                       // our drawn map (states, counties, labels)
+  const tilesG = svg.append("g").attr("id","tiles");  // street tiles, faded in at city zoom
+  const world = svg.append("g");                      // route, stops, marker on top
+  const tiler = d3.tile().size([W, H]).tileSize(256);
+  const tileURL = ([x, y, z]) => `https://tile.openstreetmap.org/${z}/${x}/${y}.png`;
+
+  const land = base.append("g").attr("class","land");
+  land.selectAll("path").data(states.features).join("path").attr("d", path);
+
+  const countyPath = base.append("path").datum(counties).attr("d", path)
+    .attr("fill","none").attr("stroke","var(--land-stroke)").style("opacity",0);
+
+  // state names at their centers
+  const stateLabels = base.append("g").selectAll("text").data(states.features).join("text")
+    .attr("class","state-label").text(d => d.properties.name.toUpperCase())
+    .attr("data-xy", d => path.centroid(d).join(","));
+  // reference towns & landmarks
+  const places = base.append("g").selectAll("g").data(PLACES.filter(d => proj([d[1], d[2]]))).join("g").attr("class","place");
+  places.append("circle").attr("r",2.6);
+  places.append("text").text(d => d[0]).attr("x",6).attr("y",3.5);
+  const water = base.append("g").selectAll("text").data(WATER).join("text").attr("class","water").text(d => d[0]);
+
+  const ghost = world.append("path").attr("class","ghost").attr("d", arcPath(P("lga"), P("ord"), .1)).style("opacity",0);
+
+  // dotted, unmetered hops wherever a leg starts somewhere other than where the last one ended
+  const gaps = world.append("g").selectAll("path")
+    .data(LEGS.map((l, i) => i > 0 && LEGS[i-1].to !== l.from ? {i, a: LEGS[i-1].to, b: l.from} : null).filter(Boolean))
+    .join("path").attr("fill","none").attr("stroke","var(--ink-2)").attr("stroke-linecap","round")
+    .attr("d", d => `M${P(d.a)}L${P(d.b)}`);
+
+  // faint preview of the leg about to happen, so the marker sits on its own color
+  const previews = world.append("g").selectAll("path").data(LEGS).join("path").attr("fill","none")
+    .attr("stroke-linecap","round").attr("d", d => arcPath(P(d.from), P(d.to), d.bend)).attr("stroke", d => MODES[d.mode].color);
+
+  const routes = world.append("g").selectAll("path").data(LEGS).join("path").attr("class","route-path")
+    .attr("d", d => arcPath(P(d.from), P(d.to), d.bend)).attr("stroke", d => MODES[d.mode].color);
+  routes.each(function(d){ d.len = this.getTotalLength(); d.el = this; });
+
+  const stopKeys = Object.keys(STOPS).filter(k => k !== "ord");
+  const stops = world.append("g").selectAll("g").data(stopKeys).join("g")
+    .attr("class", k => "stop" + (STOPS[k].home ? " home" : ""));
+  stops.append("circle").attr("r",4.5);
+  stops.append("text").text(k => STOPS[k].name).attr("x",8).attr("y",4);
+
+  const marker = world.append("g").attr("class","marker");
+  marker.append("circle").attr("r",15).attr("fill","#fffaf2").attr("stroke","var(--ink)").attr("stroke-width",1.5);
+  const markerIcon = marker.append("text").attr("text-anchor","middle").attr("dy","0.36em").attr("font-size",16);
+
+  /* ---- camera ---- */
+  const N = LEGS.length;                 // index N = the "whole trip" view
+  let view = {x: W/2, y: H/2, k: 1};
+  let state = {cur: 0, p: 0};
+
+  function cameraFor(cur) {
+    if (cur >= N) return focus(Object.keys(STOPS).filter(k => k !== "ord"), 40, .9);
+    const d = LEGS[cur];
+    const keys = [d.from, d.to];
+    if (d.ghost) keys.push(d.ghost);
+    return focus(keys, 2000, d.ghost ? .92 : .7);
+  }
+  function focus(keys, maxK, fill) {
+    const pts = keys.map(P);
+    const [x0, x1] = d3.extent(pts, p => p[0]), [y0, y1] = d3.extent(pts, p => p[1]);
+    const k = Math.max(1, Math.min(maxK, fill / Math.max((x1 - x0) / W, (y1 - y0) / H, 1e-5)));
+    return {x: (x0 + x1) / 2, y: (y0 + y1) / 2 + 12 / k, k};
+  }
+
+  function render() {
+    const {x, y, k} = view;
+    const xf = `translate(${W/2},${H/2}) scale(${k}) translate(${-x},${-y})`;
+    world.attr("transform", xf); base.attr("transform", xf);
+
+    // street tiles: city-level legs only (fade in between zoom 40 and 80)
+    const tOp = Math.max(0, Math.min(1, (k - 40) / 40));
+    if (tOp > 0) {
+      const t0 = proj.translate();
+      const tiles = tiler.scale(2 * Math.PI * proj.scale() * k)
+        .translate([k * (t0[0] - x) + W / 2, k * (t0[1] - y) + H / 2])();
+      const [tx, ty] = tiles.translate, ts = tiles.scale;
+      tilesG.selectAll("image").data(tiles, d => d.join("/")).join("image")
+        .attr("href", tileURL).attr("preserveAspectRatio","none")
+        .attr("x", d => (d[0] + tx) * ts).attr("y", d => (d[1] + ty) * ts)
+        .attr("width", ts + 0.6).attr("height", ts + 0.6);
+    } else tilesG.selectAll("image").remove();
+    tilesG.style("opacity", tOp);
+    d3.select("#tile-attrib").style("opacity", tOp > 0 ? 1 : 0);
+    land.attr("stroke-width", 0.7 / k);
+    routes.attr("stroke-width", 4.5 / k);
+    ghost.attr("stroke-width", 2.5 / k).attr("stroke-dasharray", `${7/k} ${7/k}`);
+    gaps.attr("stroke-width", 3 / k).attr("stroke-dasharray", `${0.1/k} ${7/k}`)
+      .style("opacity", d => state.cur >= d.i ? .6 : 0);
+    countyPath.attr("stroke-width", 0.5 / k).style("opacity", Math.max(0, Math.min(.7, (k - 2.5) / 4)));
+    const show = (min, max = Infinity) => (k >= min && k < max) ? 1 : 0;
+    stateLabels.attr("transform", function(){ return `translate(${this.dataset.xy}) scale(${1/k})`; })
+      .style("opacity", show(1.3, 16) * (1 - tOp));
+    places.attr("transform", d => `translate(${proj([d[1], d[2]])}) scale(${1/k})`)
+      .style("opacity", d => show(d[3], d[3] >= 12 ? Infinity : d[3] * 6) * (1 - tOp));
+    water.attr("transform", d => `translate(${proj([d[1], d[2]])}) scale(${1/k})`)
+      .style("opacity", d => show(d[3], d[3] * 8) * (1 - tOp));
+
+    const {cur} = state, done = cur >= N;
+    const p = done ? 1 : state.p;
+
+    routes.each(function(r, i) {
+      const s = d3.select(this);
+      if (i < cur) s.attr("stroke-dasharray", null).attr("stroke-dashoffset", null).style("opacity", 1);
+      else if (i === cur) s.attr("stroke-dasharray", `${r.len} ${r.len}`).attr("stroke-dashoffset", r.len * (1 - p)).style("opacity", 1);
+      else s.style("opacity", 0);
+    });
+    ghost.style("opacity", !done && LEGS[cur].ghost ? .6 : 0);
+    previews.attr("stroke-width", 4.5 / k).attr("stroke-dasharray", `${8/k} ${8/k}`)
+      .style("opacity", (r, i) => !done && i === cur ? .45 : 0);
+
+    // stops reached so far (+ where we're starting from)
+    const visible = new Set();
+    LEGS.forEach((l, i) => { if (i <= cur) { visible.add(l.from); if (i < cur || p > .98) visible.add(l.to); } });
+    const bigOnly = k < 3;
+    const big = new Set(["midtown","ict","stlterm","chicago","breakdown"]);
+    stops.attr("transform", key => `translate(${P(key)}) scale(${1/k})`)
+      .style("opacity", key => visible.has(key) ? 1 : 0)
+      .select("text").style("opacity", key => (!bigOnly || big.has(key)) ? 1 : 0)
+      .text(key => bigOnly && key === "midtown" ? "New York" : STOPS[key].name);
+
+    // marker
+    let pt;
+    if (done) pt = P("home");
+    else { const r = LEGS[cur]; const q = r.el.getPointAtLength(r.len * p); pt = [q.x, q.y]; }
+    marker.attr("transform", `translate(${pt}) scale(${1/k})`);
+    markerIcon.text(done ? "🏠" : MODES[LEGS[cur].mode].icon);
+
+    // HUD
+    const miles = done ? TOTAL : cumBefore[cur] + LEGS[cur].miles * p;
+    d3.select("#hud-miles").text(d3.format(",")(Math.round(miles)));
+    const dd = done ? 3 : LEGS[cur].day; d3.select("#hud-day").text(`Day ${dd} · ${WEEKDAY(dd)}`);
+    const hm = d3.select("#hud-mode");
+    if (done) hm.style("background","var(--accent)").text("🏠 Home");
+    else { const m = MODES[LEGS[cur].mode]; hm.style("background", m.color).text(`${m.icon} ${m.label}`); }
+    d3.select("#hud-progress").style("width", (miles / TOTAL * 100) + "%");
+  }
+
+  function flyTo(target) {
+    const i = d3.interpolateZoom([view.x, view.y, W / view.k], [target.x, target.y, W / target.k]);
+    svg.interrupt().transition().duration(Math.max(700, Math.min(1600, i.duration * .7))).ease(d3.easeCubicInOut)
+      .tween("cam", () => t => { const [x, y, w] = i(t); view = {x, y, k: W / w}; render(); });
+  }
+
+  /* ---- scroll ----
+     For each leg: the map zooms to the leg while you read its card.
+     The leg draws as the card scrolls off the top of the screen:
+     starts when the card's top passes 25% of the viewport, finishes when the card is gone. */
+  const cardEls = stepsSel.select(".card").nodes();
+  function onScroll() {
+    const vh = window.innerHeight, start = vh * 0.25;
+    const prog = cardEls.slice(0, N).map(el => {
+      const r = el.getBoundingClientRect();
+      return Math.max(0, Math.min(1, (start - r.top) / (start + r.height)));
+    });
+    let cur = 0;
+    while (cur < N && prog[cur] >= 1) cur++;
+    const changed = cur !== state.cur;
+    state = {cur, p: cur < N ? prog[cur] : 1};
+    stepsSel.classed("active", (d, i) => i === cur);
+    prog.forEach((pp, i) => setCardPct(i, (cumBefore[i] + LEGS[i].miles * pp) / TOTAL));
+    setCardPct(N, cur >= N ? 1 : 0);
+    if (changed) flyTo(cameraFor(cur)); else render();
+  }
+  window.addEventListener("scroll", () => requestAnimationFrame(onScroll), {passive: true});
+  window.addEventListener("resize", onScroll);
+  view = cameraFor(0);
+  onScroll();
+  render();
+}
+</script>
+</body>
+</html>
