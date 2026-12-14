@@ -13,7 +13,7 @@
     --paper:#f6efe4; --paper-2:#efe5d4; --ink:#1f2a3a; --ink-2:#4b5566; --muted:#8a8f99;
     --accent:#c4551f; --line:#d9ccb6; --land:#e9dcc6; --land-stroke:#cdbb9c;
     --walk:#7d7d7d; --taxi:#d79b00; --plane:#2f6db5; --pickup:#7a4b2a; --train:#2e7d5b;
-    --bus:#8e44ad; --shuttle:#5c7c8a; --car:#c4551f; --truck:#3b8fa8; --el:#b03060;
+    --bus:#8e44ad; --shuttle:#13a89e; --car:#c4551f; --truck:#3b8fa8; --el:#b03060;
   }
   *{box-sizing:border-box}
   html,body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
@@ -76,7 +76,7 @@
   .chip.mode{color:#fff;border:none;transition:background .4s}
   .attrib{position:absolute;right:16px;bottom:26px;font-size:10.5px;color:var(--ink-2);background:rgba(255,250,242,.85);padding:2px 7px;border-radius:6px;opacity:0;transition:opacity .4s}
   .attrib a{color:inherit}
-  #tiles{filter:sepia(.35) saturate(.7) brightness(1.03) contrast(.95)}
+  #tiles{filter:grayscale(.75) sepia(.15) brightness(1.08) contrast(.78)}
   .progress{position:absolute;left:14px;right:14px;bottom:14px;height:6px;background:var(--paper-2);border-radius:3px;overflow:hidden}
   .progress i{display:block;height:100%;width:0;background:var(--accent)}
   .steps{padding:20vh 0 60vh}
@@ -113,6 +113,9 @@
   .stop text{font-size:11.5px;font-weight:600;fill:var(--ink);paint-order:stroke;stroke:#fffaf2;stroke-width:3.5px;stroke-linejoin:round}
   .stop.home circle{fill:var(--accent)}
   .stop{transition:opacity .4s}
+  #story-map .stop circle{stroke-width:2.4}
+  #story-map .stop text{font-size:13.5px;font-weight:700;stroke-width:4.5px}
+  #story-map .marker{filter:drop-shadow(0 2px 4px rgba(40,30,20,.45))}
   .state-label{font-size:12px;font-weight:600;letter-spacing:.22em;fill:#b9a582;text-anchor:middle;pointer-events:none;transition:opacity .4s}
   .place circle{fill:#a8957a}
   .place text{font-size:10.5px;fill:#7d6e58;paint-order:stroke;stroke:var(--land);stroke-width:3px;stroke-linejoin:round}
@@ -457,6 +460,10 @@ function drawStory(states, counties) {
   const previews = world.append("g").selectAll("path").data(LEGS).join("path").attr("fill","none")
     .attr("stroke-linecap","round").attr("d", d => arcPath(P(d.from), P(d.to), d.bend)).attr("stroke", d => MODES[d.mode].color);
 
+  // white outline under each route so it reads on top of busy street tiles
+  const casings = world.append("g").selectAll("path").data(LEGS).join("path").attr("class","route-path")
+    .attr("d", d => arcPath(P(d.from), P(d.to), d.bend)).attr("stroke", "#fffaf2");
+
   const routes = world.append("g").selectAll("path").data(LEGS).join("path").attr("class","route-path")
     .attr("d", d => arcPath(P(d.from), P(d.to), d.bend)).attr("stroke", d => MODES[d.mode].color);
   routes.each(function(d){ d.len = this.getTotalLength(); d.el = this; });
@@ -464,12 +471,13 @@ function drawStory(states, counties) {
   const stopKeys = Object.keys(STOPS).filter(k => k !== "ord");
   const stops = world.append("g").selectAll("g").data(stopKeys).join("g")
     .attr("class", k => "stop" + (STOPS[k].home ? " home" : ""));
-  stops.append("circle").attr("r",4.5);
-  stops.append("text").text(k => STOPS[k].name).attr("x",8).attr("y",4);
+  stops.append("circle").attr("r",6.5);
+  stops.append("text").text(k => STOPS[k].name).attr("y",5)
+    .attr("x", k => k === "ict" ? -11 : 11).attr("text-anchor", k => k === "ict" ? "end" : "start");
 
   const marker = world.append("g").attr("class","marker");
-  marker.append("circle").attr("r",15).attr("fill","#fffaf2").attr("stroke","var(--ink)").attr("stroke-width",1.5);
-  const markerIcon = marker.append("text").attr("text-anchor","middle").attr("dy","0.36em").attr("font-size",16);
+  marker.append("circle").attr("r",22).attr("fill","#fffaf2").attr("stroke","var(--ink)").attr("stroke-width",2.5);
+  const markerIcon = marker.append("text").attr("text-anchor","middle").attr("dy","0.36em").attr("font-size",25);
 
   /* ---- camera ---- */
   const N = LEGS.length;                 // index N = the "whole trip" view
@@ -510,9 +518,11 @@ function drawStory(states, counties) {
     tilesG.style("opacity", tOp);
     d3.select("#tile-attrib").style("opacity", tOp > 0 ? 1 : 0);
     land.attr("stroke-width", 0.7 / k);
-    routes.attr("stroke-width", 4.5 / k);
+    routes.attr("stroke-width", 7 / k);
+    // on street tiles, outline routes in dark ink so they pop; cream on the plain map
+    casings.attr("stroke-width", (tOp > .5 ? 11 : 12) / k).attr("stroke", tOp > .5 ? "#2b2118" : "#fffaf2");
     ghost.attr("stroke-width", 2.5 / k).attr("stroke-dasharray", `${7/k} ${7/k}`);
-    gaps.attr("stroke-width", 3 / k).attr("stroke-dasharray", `${0.1/k} ${7/k}`)
+    gaps.attr("stroke-width", 4.5 / k).attr("stroke-dasharray", `${0.1/k} ${9/k}`)
       .style("opacity", d => state.cur >= d.i ? .6 : 0);
     countyPath.attr("stroke-width", 0.5 / k).style("opacity", Math.max(0, Math.min(.7, (k - 2.5) / 4)));
     const show = (min, max = Infinity) => (k >= min && k < max) ? 1 : 0;
@@ -526,6 +536,12 @@ function drawStory(states, counties) {
     const {cur} = state, done = cur >= N;
     const p = done ? 1 : state.p;
 
+    casings.each(function(r, i) {
+      const s = d3.select(this);
+      if (i < cur) s.attr("stroke-dasharray", null).attr("stroke-dashoffset", null).style("opacity", .95);
+      else if (i === cur) s.attr("stroke-dasharray", `${r.len} ${r.len}`).attr("stroke-dashoffset", r.len * (1 - p)).style("opacity", .95);
+      else s.style("opacity", 0);
+    });
     routes.each(function(r, i) {
       const s = d3.select(this);
       if (i < cur) s.attr("stroke-dasharray", null).attr("stroke-dashoffset", null).style("opacity", 1);
@@ -533,8 +549,8 @@ function drawStory(states, counties) {
       else s.style("opacity", 0);
     });
     ghost.style("opacity", !done && LEGS[cur].ghost ? .6 : 0);
-    previews.attr("stroke-width", 4.5 / k).attr("stroke-dasharray", `${8/k} ${8/k}`)
-      .style("opacity", (r, i) => !done && i === cur ? .45 : 0);
+    previews.attr("stroke-width", 6 / k).attr("stroke-dasharray", `${12/k} ${10/k}`)
+      .style("opacity", (r, i) => !done && i === cur ? .8 : 0);
 
     // stops reached so far (+ where we're starting from)
     const visible = new Set();
